@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC 102 – Assignment Diagrams</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #131929;
+    --card: #1a2236;
+    --border: #263352;
+    --accent: #4f9cf9;
+    --accent2: #34d399;
+    --accent3: #f97316;
+    --accent4: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #8896b3;
+    --yes: #34d399;
+    --no: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  header .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: rgba(79,156,249,0.1);
+    border: 1px solid rgba(79,156,249,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #e2e8f0, #8896b3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .section {
+    max-width: 900px;
+    margin: 0 auto 60px;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 24px;
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  /* ── FLOWCHART ── */
+  .fc-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .fc-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 18px;
+    letter-spacing: 0.5px;
+    position: relative;
+    min-width: 160px;
+  }
+  .fc-node.terminal {
+    background: var(--accent);
+    color: #0b0f1a;
+    border-radius: 40px;
+    min-width: 120px;
+    padding: 10px 28px;
+  }
+  .fc-node.process {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+  }
+  .fc-node.decision {
+    background: var(--card);
+    border: 1.5px solid var(--accent3);
+    color: var(--accent3);
+    transform: rotate(0deg);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    width: 190px;
+    height: 80px;
+    border-radius: 0;
+    padding: 0;
+    font-size: 11px;
+  }
+  .fc-arrow {
+    width: 2px;
+    height: 24px;
+    background: var(--border);
+    position: relative;
+  }
+  .fc-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--border);
+  }
+
+  /* Branch row */
+  .fc-branch {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    position: relative;
+    margin-top: 0;
+  }
+  .fc-branch-line {
+    width: 120px;
+    height: 2px;
+    background: var(--border);
+    margin-top: 40px;
+  }
+  .fc-branch-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .fc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .fc-label.yes { color: var(--yes); border: 1px solid var(--yes); }
+  .fc-label.no  { color: var(--no);  border: 1px solid var(--no);  }
+
+  /* ── DFD ── */
+  .dfd-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .dfd-entity {
+    background: var(--accent4);
+    color: #0b0f1a;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  .dfd-process {
+    background: transparent;
+    border: 2px solid var(--accent2);
+    color: var(--accent2);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+  }
+  .dfd-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+  .dfd-arrow-wrap {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0;
+  }
+  .dfd-line {
+    width: 2px;
+    height: 32px;
+    background: var(--muted);
+  }
+  .dfd-arrowhead {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid var(--muted);
+  }
+  .dfd-label-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 4px 0;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SUM FLOWCHART ── */
+  .sum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 580px) {
+    .sum-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* loop back indicator */
+  .loop-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    margin-top: 4px;
+  }
+  .loop-arrow {
+    font-size: 16px;
+    color: var(--accent2);
+  }
+
+  /* pseudocode */
+  .pseudo {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--text);
+    overflow-x: auto;
+  }
+  .pseudo .kw { color: var(--accent); font-weight: 700; }
+  .pseudo .cmt { color: var(--muted); }
+  .pseudo .val { color: var(--accent2); }
+  .pseudo .op { color: var(--accent3); }
+
+  /* result badge */
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.4);
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-weight: 700;
+  }
+
+  /* animation */
+  .section { animation: fadeUp 0.5s ease both; }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.15s; }
+  .section:nth-child(3) { animation-delay: 0.25s; }
+  .section:nth-child(4) { animation-delay: 0.35s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">CSC 102 — Assignment</div>
+  <h1>Algorithm Design Diagrams</h1>
+  <p>Pseudocode · Flowcharts · DFD</p>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 – ONLINE FOOD ORDERING
+     ══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Question 1</div>
+  <div class="section-title">Online Food Ordering System</div>
+
+  <div class="sum-grid">
+    <!-- Pseudocode -->
+    <div>
+      <div class="card-title" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;">Pseudocode</div>
+      <div class="pseudo">
+<span class="kw">START</span>
+  Display menu
+  User selects food item
+  User enters quantity
+  total <span class="op">=</span> price <span class="op">×</span> quantity
+  Display total price
+  Ask for payment method
+
+  <span class="kw">IF</span> payment successful <span class="kw">THEN</span>
+    Confirm order
+    Send to kitchen
+    Prepare food
+    Deliver to customer
+  <span class="kw">ELSE</span>
+    Cancel order
+  <span class="kw">END IF</span>
+<span class="kw">END</span>
+      </div>
+    </div>
+
+    <!-- Flowchart -->
+    <div>
+      <div class="card-title" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;">Flowchart</div>
+      <div class="card" style="gap:0;">
+        <div class="fc-node terminal">START</div>
+        <div class="fc-arrow"></div>
+        <div class="fc-node process">Display Menu</div>
+        <div class="fc-arrow"></div>
+        <div class="fc-node process">Select Food Item</div>
+        <div class="fc-arrow"></div>
+        <div class="fc-node process">Enter Quantity</div>
+        <div class="fc-arrow"></div>
+        <div class="fc-node process">Calculate Total Price</div>
+        <div class="fc-arrow"></div>
+        <div class="fc-node decision" style="display:flex;align-items:center;justify-content:center;">Payment OK?</div>
+        <!-- branch -->
+        <div class="fc-branch" style="gap:0; margin-top:0;">
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div class="fc-branch-line" style="width:90px;"></div>
+          </div>
+          <div style="display:flex;">
+            <!-- YES -->
+            <div class="fc-branch-col" style="margin-right:16px;">
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div style="height:20px;width:2px;background:var(--border);"></div>
+                <div class="fc-label yes">YES</div>
+                <div class="fc-node process" style="background:rgba(52,211,153,0.08);border-color:var(--yes);color:var(--yes);">Confirm Order</div>
+                <div class="fc-arrow"></div>
+                <div class="fc-node process">Send to Kitchen</div>
+                <div class="fc-arrow"></div>
+                <div class="fc-node process">Prepare Food</div>
+                <div class="fc-arrow"></div>
+                <div class="fc-node process">Deliver Food</div>
+                <div class="fc-arrow"></div>
+                <div class="fc-node terminal" style="background:var(--accent2);min-width:90px;">END</div>
+              </div>
+            </div>
+            <!-- NO -->
+            <div class="fc-branch-col" style="margin-left:16px;">
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div style="height:20px;width:2px;background:var(--border);"></div>
+                <div class="fc-label no">NO</div>
+                <div class="fc-node process" style="background:rgba(248,113,113,0.08);border-color:var(--no);color:var(--no);">Cancel Order</div>
+                <div class="fc-arrow"></div>
+                <div class="fc-node terminal" style="background:var(--no);color:#0b0f1a;min-width:90px;">END</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 – DFD
+     ══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Question 2</div>
+  <div class="section-title">Data Flow Diagram — Results Release System</div>
+
+  <div class="dfd-wrap">
+    <div class="dfd-entity">School Authorities</div>
+    <div class="dfd-arrow-wrap">
+      <div class="dfd-line"></div>
+      <div class="dfd-label-tag">Upload Exam Scores</div>
+      <div class="dfd-line"></div>
+      <div class="dfd-arrowhead"></div>
+    </div>
+    <div class="dfd-process">Result Processing System</div>
+    <div class="dfd-arrow-wrap">
+      <div class="dfd-line"></div>
+      <div class="dfd-label-tag">Processed Results / Final Grades</div>
+      <div class="dfd-line"></div>
+      <div class="dfd-arrowhead"></div>
+    </div>
+    <div class="dfd-entity" style="background:var(--accent2);">Student</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3 – SUM 1 TO 100
+     ══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Question 3</div>
+  <div class="section-title">Flowchart — Sum of Integers 1 to 100</div>
+
+  <div class="card" style="max-width:340px;margin:0 auto;">
+    <div class="fc-node terminal">START</div>
+    <div class="fc-arrow"></div>
+    <div class="fc-node process">SUM ← 0 &nbsp;|&nbsp; I ← 1</div>
+    <div class="fc-arrow"></div>
+    <!-- decision -->
+    <div class="fc-node decision" style="display:flex;align-items:center;justify-content:center;">I ≤ 100?</div>
+    <div class="fc-branch">
+      <div style="display:flex;">
+        <!-- YES -->
+        <div class="fc-branch-col" style="margin-right:12px;">
+          <div style="height:20px;width:2px;background:var(--border);"></div>
+          <div class="fc-label yes">YES</div>
+          <div class="fc-node process" style="font-size:11px;">SUM ← SUM + I</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node process" style="font-size:11px;">I ← I + 1</div>
+          <div class="loop-back">
+            <span class="loop-arrow">↺</span> loop back to check
+          </div>
+        </div>
+        <!-- NO -->
+        <div class="fc-branch-col" style="margin-left:12px;">
+          <div style="height:20px;width:2px;background:var(--border);"></div>
+          <div class="fc-label no">NO</div>
+          <div class="fc-node process" style="background:rgba(79,156,249,0.08);border-color:var(--accent);color:var(--accent);">PRINT SUM</div>
+          <div class="fc-arrow"></div>
+          <div class="fc-node terminal" style="min-width:90px;">END</div>
+        </div>
+      </div>
+    </div>
+    <div class="result-badge">∑ Output: SUM = 5050</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4 – SQUARE OF A NUMBER
+     ══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Question 4</div>
+  <div class="section-title">Flowchart — Square of a Number</div>
+
+  <div class="card" style="max-width:280px;margin:0 auto;">
+    <div class="fc-node terminal">START</div>
+    <div class="fc-arrow"></div>
+    <div class="fc-node process">Input Number (N)</div>
+    <div class="fc-arrow"></div>
+    <div class="fc-node process">Square ← N × N</div>
+    <div class="fc-arrow"></div>
+    <div class="fc-node process" style="background:rgba(79,156,249,0.08);border-color:var(--accent);color:var(--accent);">Display Square</div>
+    <div class="fc-arrow"></div>
+    <div class="fc-node terminal">END</div>
+  </div>
+</div>
+
+</body>
+</html>
